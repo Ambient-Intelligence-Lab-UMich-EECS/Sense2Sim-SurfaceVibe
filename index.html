@@ -1236,9 +1236,10 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 #preader .prh button { flex: none; height: 40px; min-width: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
 #preader .prh button:is(:hover, :focus-visible) { border-color: var(--accent); outline: none; }
 #preader .prx { font-size: 24px; padding: 0; }
-#preader .prb { --pw: 880px; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
-#preader .pp { position: relative; flex: none; width: var(--pw); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+#preader .prb { --paper-zoom: 1; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
+#preader .pp { position: relative; flex: none; width: 880px; zoom: var(--paper-zoom); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
 #preader .pp img { display: block; width: 100%; height: 100%; }
+#preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #preader .phl { position: absolute; border-radius: 3px; background: rgb(255 203 5 / 42%); box-shadow: 0 0 0 3px rgb(255 203 5 / 42%); mix-blend-mode: multiply; pointer-events: none; animation: phl 1.6s ease-out 1; }
 @keyframes phl { 0%, 30% { background: rgb(255 170 0 / 85%); box-shadow: 0 0 0 7px rgb(255 170 0 / 60%); } }
 /* a sentence the paper's pages hold: a click opens the paper at it */
@@ -1254,7 +1255,8 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 .unipaper .pg[hidden] { display: none; }
 .unipaper.real { padding: 0; background: #fff; }
 .unipaper.real > :not(.pg) { display: none; }
-@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .phl { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preader .phl { animation: none; } }
 
 /* ---------- a first visit's guide (js/tour.js): a card with two or three steps, a ring round what each speaks of ---------- */
 #tour { position: absolute; left: 630px; top: 860px; z-index: 62; width: 660px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px 18px 24px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: tourin .3s cubic-bezier(.22, 1, .36, 1); }
@@ -2537,7 +2539,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 <button type="button" id="pchip" aria-label="Open the paper" hidden><canvas aria-hidden="true"></canvas><span>Open the paper</span></button>
 <div id="pveil" hidden></div>
 <div id="preader" role="dialog" aria-label="The paper" hidden>
-  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
+  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="pr3" aria-label="3× zoom" aria-pressed="false">3×</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
   <div class="prb" tabindex="0"></div>
 </div>
 <!-- a first visit's guide (js/tour.js), and the button that shows it again on a page that offers it -->
@@ -7561,7 +7563,7 @@ const PAPER_MEDIA = {
 };
 // The paper's pages and where each of the page's sentences stands in them (tools/paper.mjs; do not edit; the
 // paper's own material: never in git). Read by template/js/paper.js.
-const PAPER_PAGES = {"n":12,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a vibrationbased interaction tracking system for multiple surface types":{"p":0,"r":[[0.339,0.5458,0.144,0.0109],[0.0879,0.5597,0.3005,0.0109]]},"tabletops and wall surfaces are readily available":{"p":0,"r":[[0.6706,0.7328,0.2419,0.0109],[0.5195,0.7466,0.0518,0.0109]]},"the interaction area on the device is limited by the device size":{"p":0,"r":[[0.8476,0.6636,0.067,0.0109],[0.5195,0.6774,0.2942,0.0109]]},"the visionbased methods are in general sensitive to obstructions":{"p":0,"r":[[0.5971,0.8573,0.315,0.0109],[0.5195,0.8711,0.0941,0.0109]]},"these systems need a large amount of training data":{"p":10,"r":[[0.5478,0.3114,0.3125,0.0109]]},"existing algorithms that do not take wave properties into account":{"p":0,"r":[[0.434,0.698,0.0465,0.0109],[0.0879,0.7119,0.3441,0.0109]]},"no work has been done on tracking continuous swipe interactions through vibration sensing":{"p":0,"r":[[0.2681,0.5182,0.2123,0.0109],[0.0879,0.532,0.3423,0.0109]]},"geophones sm 24 detect vibrations caused by surface particles moving perpendicular to the target surface":{"p":2,"r":[[0.3053,0.6116,0.1751,0.0109],[0.0875,0.6254,0.3929,0.0109],[0.0879,0.6393,0.0825,0.0109]]},"surfacevibe calculates the time difference of arrival tdoa of event signals detected at different sensors":{"p":3,"r":[[0.2273,0.5696,0.2532,0.0109],[0.0879,0.5834,0.3948,0.0109]]},"different frequency components travel at different speeds in the range of 50 to 300 m s":{"p":1,"r":[[0.8602,0.7184,0.0519,0.0109],[0.5195,0.7323,0.3926,0.0109],[0.5195,0.7461,0.0624,0.0109]]},"since typically static friction is larger than kinetic friction alternating friction causes a sudden jump in the velocity of the movement resulting in slip pulse":{"p":1,"r":[[0.5531,0.589,0.3606,0.0109],[0.5195,0.6029,0.3926,0.0109],[0.5195,0.6167,0.2159,0.0109]]},"tracks interactions taps and swipes through multiple sensors":{"p":1,"r":[[0.1712,0.2196,0.3093,0.0109],[0.0879,0.2334,0.0454,0.0109]]},"for a pair of sensors the difference in distances results in a hyperbolic curve":{"p":3,"r":[[0.3306,0.7466,0.1498,0.0109],[0.0879,0.7604,0.3926,0.0109]]},"the location of their intersection is considered as the source location":{"p":3,"r":[[0.1571,0.8019,0.3234,0.0109],[0.0879,0.8158,0.0943,0.0109]]},"the blue line is leading meaning the source is closer to sensor 1":{"p":3,"r":[[0.4447,0.357,0.4674,0.0109],[0.0879,0.3709,0.1188,0.0109]]},"in the end part of the signal the shift is reversed":{"p":3,"r":[[0.6507,0.3709,0.2614,0.0109],[0.0879,0.3847,0.056,0.0109]]},"dispersion introduces distortion making vibrationbased localization a challenge":{"p":1,"r":[[0.6038,0.7599,0.3083,0.0109],[0.5195,0.7738,0.3279,0.0109]]},"noise and dispersion make the tdoa unstable when the tap is far from the center":{"p":5,"r":[[0.6115,0.6082,0.3006,0.0109],[0.5195,0.6221,0.3737,0.0109]]},"reflection has a large impact on vibration based sensing":{"p":9,"r":[[0.5801,0.802,0.332,0.0109]]},"surface sizes may cause different reflection when the margin between sensor and board edge changes":{"p":5,"r":[[0.2469,0.3182,0.236,0.0109],[0.0879,0.332,0.3926,0.0109],[0.0879,0.3458,0.0851,0.0109]]},"the signal often lasts over seconds":{"p":2,"r":[[0.8136,0.2749,0.0985,0.0109],[0.5195,0.2888,0.143,0.0109]]},"when an object slides on surfaces it will stick then the force applied to it causes it to slide or slip":{"p":1,"r":[[0.5188,0.5199,0.3933,0.0109],[0.5195,0.5337,0.3926,0.0109],[0.5195,0.5475,0.3503,0.0109]]},"up to 6x decrease in localization error for taps and 3x reduction in length estimation error for swipes":{"p":0,"r":[[0.1369,0.6842,0.3461,0.0109],[0.0879,0.698,0.2651,0.0109]]},"the first peak is less likely to be impacted by reflections":{"p":3,"r":[[0.1219,0.625,0.3299,0.0109]]},"since the tdoa estimation for tap is based on the first peak of the signal the reflection reduction does not significantly affect the result":{"p":6,"r":[[0.2228,0.5096,0.2576,0.0109],[0.0879,0.5235,0.3926,0.0109],[0.0879,0.5373,0.1794,0.0109]]},"the selection of the frequency band to be extracted from the decomposed signal is the key to achieve high accuracy in addition to high precision":{"p":5,"r":[[0.5358,0.7189,0.3763,0.0109],[0.5195,0.7328,0.3926,0.0109],[0.5195,0.7466,0.1069,0.0109]]},"the estimated locations are skewed inward towards the center due to the underestimated propagation velocity":{"p":5,"r":[[0.7735,0.802,0.1386,0.0109],[0.5195,0.8158,0.3926,0.0109],[0.5195,0.8296,0.1272,0.0109]]},"we selected the first peak of arrival since the first peak is less likely to be impacted by reflections":{"p":3,"r":[[0.2622,0.6111,0.2183,0.0109],[0.0879,0.625,0.3639,0.0109]]},"the estimated location of the initial tap could be used to further correct the tracking estimation":{"p":4,"r":[[0.4001,0.5462,0.0803,0.0109],[0.0879,0.56,0.395,0.0109],[0.0879,0.5738,0.0874,0.0109]]},"the estimations utilizing calibration on both filtering band and velocity have consistently lower errors than other cases":{"p":6,"r":[[0.1042,0.7667,0.3763,0.0109],[0.0875,0.7805,0.3427,0.0109]]},"the accuracy of the estimated location shows less than 3cm error":{"p":5,"r":[[0.5195,0.885,0.3928,0.0109]]},"the increase of the localization error is caused by attenuation and dispersion where the first peak decays to the noise level and cannot be detected":{"p":7,"r":[[0.0879,0.7953,0.3926,0.0109],[0.0879,0.8091,0.3926,0.0109],[0.0879,0.823,0.071,0.0109]]},"when the distance between the sensors and the sensing area increases the average localization errors goes up from 1 2 cm to 4 4 cm":{"p":6,"r":[[0.6541,0.7598,0.258,0.0109],[0.5195,0.7736,0.3926,0.0109],[0.5195,0.7875,0.1338,0.0109]]},"when the distance of the tap is within 20 cm range from the center the average localization error is 5 1 cm":{"p":7,"r":[[0.1518,0.7399,0.3287,0.0109],[0.0879,0.7538,0.3039,0.0109]]},"for the same size of sensing area s 40 cm different margin sizes including m 10 20 30 cm shows similar level of localization error respectively 1 3 1 1 and 1 2 cm":{"p":6,"r":[[0.6856,0.5568,0.2146,0.0109],[0.5192,0.5707,0.3929,0.0109],[0.5195,0.5845,0.3934,0.0109]]},"for size m 1 cm the localization error is up to 4 cm":{"p":6,"r":[[0.6778,0.5983,0.2346,0.0109],[0.5195,0.6122,0.0835,0.0109]]},"different surface materials have different decay rates and reflection effects":{"p":8,"r":[[0.2909,0.7051,0.1895,0.0109],[0.0879,0.7189,0.2505,0.0109]]},"the damped surface achieves a lower average length error 5 8 cm than the undamped surface 8 2 cm":{"p":8,"r":[[0.3012,0.4613,0.1793,0.0109],[0.0879,0.4752,0.395,0.0109],[0.0879,0.489,0.0892,0.0109]]},"the first peak decays to the noise level and cannot be detected":{"p":7,"r":[[0.1942,0.8091,0.2863,0.0109],[0.0879,0.823,0.071,0.0109]]},"the data is collected at a sampling rate of 25k hz to provide 1 cm resolution for up to 250 m s waves":{"p":5,"r":[[0.4581,0.802,0.0223,0.0109],[0.0879,0.8158,0.3926,0.0109],[0.0879,0.8296,0.3142,0.0109]]},"these three instruments demonstrated the similar level of error on all three metrics":{"p":8,"r":[[0.1375,0.6274,0.3429,0.0109],[0.0879,0.6412,0.1544,0.0109]]},"the density of the sensors can be increased to cover larger sensing area":{"p":9,"r":[[0.8927,0.7163,0.0194,0.0109],[0.5195,0.7301,0.3948,0.0109]]},"the noise and dispersion make the tdoa estimation unstable when the tap point is far away from the board center":{"p":5,"r":[[0.5872,0.6082,0.3249,0.0109],[0.5195,0.6221,0.3737,0.0109]]},"different materials exhibit variable performances on the global band iron and stone achieve low error rate while the rest have a high error rate":{"p":6,"r":[[0.4285,0.6421,0.0519,0.0109],[0.0879,0.656,0.3926,0.0109],[0.0879,0.6698,0.3928,0.0109],[0.0879,0.6836,0.0265,0.0109]]},"the localization error for lower bound velocity is higher than that of selected velocity due to the consistent inward outward skew":{"p":6,"r":[[0.1497,0.7251,0.3311,0.0109],[0.0879,0.739,0.3926,0.0109],[0.0879,0.7528,0.0306,0.0109]]},"as the interaction area increases the calibrated velocity is no longer well suited due to the heterogeneity of the plywood material":{"p":6,"r":[[0.8422,0.7875,0.0724,0.0109],[0.5195,0.8013,0.3929,0.0109],[0.5195,0.8151,0.3929,0.0109],[0.5195,0.829,0.1518,0.0109]]},"both the damping and the trajectory correction contribute to reducing the length and angle error":{"p":8,"r":[[0.7512,0.7932,0.1609,0.0109],[0.5195,0.807,0.3926,0.0109],[0.5195,0.8209,0.032,0.0109]]},"when the surface size increases the error rate decreases which is caused by the decrease of the reflection detected at the sensors":{"p":9,"r":[[0.3622,0.2843,0.1182,0.0109],[0.0879,0.2981,0.3926,0.0109],[0.0879,0.312,0.3926,0.0109],[0.0879,0.3258,0.3238,0.0109]]},"the further the interaction from the board center the more severe the dispersion effect":{"p":10,"r":[[0.4567,0.292,0.0238,0.0109],[0.0879,0.3059,0.3952,0.0109],[0.0875,0.3197,0.172,0.0109]]},"slip pulses show more concentrated frequency components than impulses":{"p":3,"r":[[0.6092,0.6774,0.3054,0.0109],[0.5195,0.6913,0.1402,0.0109]]},"the dispersion causes high deviation in localization results":{"p":10,"r":[[0.5195,0.4586,0.3705,0.0109]]}}};
+const PAPER_PAGES = {"pdf":"paper/paper.pdf","n":12,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a vibrationbased interaction tracking system for multiple surface types":{"p":0,"r":[[0.339,0.5458,0.144,0.0109],[0.0879,0.5597,0.3005,0.0109]]},"tabletops and wall surfaces are readily available":{"p":0,"r":[[0.6706,0.7328,0.2419,0.0109],[0.5195,0.7466,0.0518,0.0109]]},"the interaction area on the device is limited by the device size":{"p":0,"r":[[0.8476,0.6636,0.067,0.0109],[0.5195,0.6774,0.2942,0.0109]]},"the visionbased methods are in general sensitive to obstructions":{"p":0,"r":[[0.5971,0.8573,0.315,0.0109],[0.5195,0.8711,0.0941,0.0109]]},"these systems need a large amount of training data":{"p":10,"r":[[0.5478,0.3114,0.3125,0.0109]]},"existing algorithms that do not take wave properties into account":{"p":0,"r":[[0.434,0.698,0.0465,0.0109],[0.0879,0.7119,0.3441,0.0109]]},"no work has been done on tracking continuous swipe interactions through vibration sensing":{"p":0,"r":[[0.2681,0.5182,0.2123,0.0109],[0.0879,0.532,0.3423,0.0109]]},"geophones sm 24 detect vibrations caused by surface particles moving perpendicular to the target surface":{"p":2,"r":[[0.3053,0.6116,0.1751,0.0109],[0.0875,0.6254,0.3929,0.0109],[0.0879,0.6393,0.0825,0.0109]]},"surfacevibe calculates the time difference of arrival tdoa of event signals detected at different sensors":{"p":3,"r":[[0.2273,0.5696,0.2532,0.0109],[0.0879,0.5834,0.3948,0.0109]]},"different frequency components travel at different speeds in the range of 50 to 300 m s":{"p":1,"r":[[0.8602,0.7184,0.0519,0.0109],[0.5195,0.7323,0.3926,0.0109],[0.5195,0.7461,0.0624,0.0109]]},"since typically static friction is larger than kinetic friction alternating friction causes a sudden jump in the velocity of the movement resulting in slip pulse":{"p":1,"r":[[0.5531,0.589,0.3606,0.0109],[0.5195,0.6029,0.3926,0.0109],[0.5195,0.6167,0.2159,0.0109]]},"tracks interactions taps and swipes through multiple sensors":{"p":1,"r":[[0.1712,0.2196,0.3093,0.0109],[0.0879,0.2334,0.0454,0.0109]]},"for a pair of sensors the difference in distances results in a hyperbolic curve":{"p":3,"r":[[0.3306,0.7466,0.1498,0.0109],[0.0879,0.7604,0.3926,0.0109]]},"the location of their intersection is considered as the source location":{"p":3,"r":[[0.1571,0.8019,0.3234,0.0109],[0.0879,0.8158,0.0943,0.0109]]},"the blue line is leading meaning the source is closer to sensor 1":{"p":3,"r":[[0.4447,0.357,0.4674,0.0109],[0.0879,0.3709,0.1188,0.0109]]},"in the end part of the signal the shift is reversed":{"p":3,"r":[[0.6507,0.3709,0.2614,0.0109],[0.0879,0.3847,0.056,0.0109]]},"dispersion introduces distortion making vibrationbased localization a challenge":{"p":1,"r":[[0.6038,0.7599,0.3083,0.0109],[0.5195,0.7738,0.3279,0.0109]]},"noise and dispersion make the tdoa unstable when the tap is far from the center":{"p":5,"r":[[0.6115,0.6082,0.3006,0.0109],[0.5195,0.6221,0.3737,0.0109]]},"reflection has a large impact on vibration based sensing":{"p":9,"r":[[0.5801,0.802,0.332,0.0109]]},"surface sizes may cause different reflection when the margin between sensor and board edge changes":{"p":5,"r":[[0.2469,0.3182,0.236,0.0109],[0.0879,0.332,0.3926,0.0109],[0.0879,0.3458,0.0851,0.0109]]},"the signal often lasts over seconds":{"p":2,"r":[[0.8136,0.2749,0.0985,0.0109],[0.5195,0.2888,0.143,0.0109]]},"when an object slides on surfaces it will stick then the force applied to it causes it to slide or slip":{"p":1,"r":[[0.5188,0.5199,0.3933,0.0109],[0.5195,0.5337,0.3926,0.0109],[0.5195,0.5475,0.3503,0.0109]]},"up to 6x decrease in localization error for taps and 3x reduction in length estimation error for swipes":{"p":0,"r":[[0.1369,0.6842,0.3461,0.0109],[0.0879,0.698,0.2651,0.0109]]},"the first peak is less likely to be impacted by reflections":{"p":3,"r":[[0.1219,0.625,0.3299,0.0109]]},"since the tdoa estimation for tap is based on the first peak of the signal the reflection reduction does not significantly affect the result":{"p":6,"r":[[0.2228,0.5096,0.2576,0.0109],[0.0879,0.5235,0.3926,0.0109],[0.0879,0.5373,0.1794,0.0109]]},"the selection of the frequency band to be extracted from the decomposed signal is the key to achieve high accuracy in addition to high precision":{"p":5,"r":[[0.5358,0.7189,0.3763,0.0109],[0.5195,0.7328,0.3926,0.0109],[0.5195,0.7466,0.1069,0.0109]]},"the estimated locations are skewed inward towards the center due to the underestimated propagation velocity":{"p":5,"r":[[0.7735,0.802,0.1386,0.0109],[0.5195,0.8158,0.3926,0.0109],[0.5195,0.8296,0.1272,0.0109]]},"we selected the first peak of arrival since the first peak is less likely to be impacted by reflections":{"p":3,"r":[[0.2622,0.6111,0.2183,0.0109],[0.0879,0.625,0.3639,0.0109]]},"the estimated location of the initial tap could be used to further correct the tracking estimation":{"p":4,"r":[[0.4001,0.5462,0.0803,0.0109],[0.0879,0.56,0.395,0.0109],[0.0879,0.5738,0.0874,0.0109]]},"the estimations utilizing calibration on both filtering band and velocity have consistently lower errors than other cases":{"p":6,"r":[[0.1042,0.7667,0.3763,0.0109],[0.0875,0.7805,0.3427,0.0109]]},"the accuracy of the estimated location shows less than 3cm error":{"p":5,"r":[[0.5195,0.885,0.3928,0.0109]]},"the increase of the localization error is caused by attenuation and dispersion where the first peak decays to the noise level and cannot be detected":{"p":7,"r":[[0.0879,0.7953,0.3926,0.0109],[0.0879,0.8091,0.3926,0.0109],[0.0879,0.823,0.071,0.0109]]},"when the distance between the sensors and the sensing area increases the average localization errors goes up from 1 2 cm to 4 4 cm":{"p":6,"r":[[0.6541,0.7598,0.258,0.0109],[0.5195,0.7736,0.3926,0.0109],[0.5195,0.7875,0.1338,0.0109]]},"when the distance of the tap is within 20 cm range from the center the average localization error is 5 1 cm":{"p":7,"r":[[0.1518,0.7399,0.3287,0.0109],[0.0879,0.7538,0.3039,0.0109]]},"for the same size of sensing area s 40 cm different margin sizes including m 10 20 30 cm shows similar level of localization error respectively 1 3 1 1 and 1 2 cm":{"p":6,"r":[[0.6856,0.5568,0.2146,0.0109],[0.5192,0.5707,0.3929,0.0109],[0.5195,0.5845,0.3934,0.0109]]},"for size m 1 cm the localization error is up to 4 cm":{"p":6,"r":[[0.6778,0.5983,0.2346,0.0109],[0.5195,0.6122,0.0835,0.0109]]},"different surface materials have different decay rates and reflection effects":{"p":8,"r":[[0.2909,0.7051,0.1895,0.0109],[0.0879,0.7189,0.2505,0.0109]]},"the damped surface achieves a lower average length error 5 8 cm than the undamped surface 8 2 cm":{"p":8,"r":[[0.3012,0.4613,0.1793,0.0109],[0.0879,0.4752,0.395,0.0109],[0.0879,0.489,0.0892,0.0109]]},"the first peak decays to the noise level and cannot be detected":{"p":7,"r":[[0.1942,0.8091,0.2863,0.0109],[0.0879,0.823,0.071,0.0109]]},"the data is collected at a sampling rate of 25k hz to provide 1 cm resolution for up to 250 m s waves":{"p":5,"r":[[0.4581,0.802,0.0223,0.0109],[0.0879,0.8158,0.3926,0.0109],[0.0879,0.8296,0.3142,0.0109]]},"these three instruments demonstrated the similar level of error on all three metrics":{"p":8,"r":[[0.1375,0.6274,0.3429,0.0109],[0.0879,0.6412,0.1544,0.0109]]},"the density of the sensors can be increased to cover larger sensing area":{"p":9,"r":[[0.8927,0.7163,0.0194,0.0109],[0.5195,0.7301,0.3948,0.0109]]},"the noise and dispersion make the tdoa estimation unstable when the tap point is far away from the board center":{"p":5,"r":[[0.5872,0.6082,0.3249,0.0109],[0.5195,0.6221,0.3737,0.0109]]},"different materials exhibit variable performances on the global band iron and stone achieve low error rate while the rest have a high error rate":{"p":6,"r":[[0.4285,0.6421,0.0519,0.0109],[0.0879,0.656,0.3926,0.0109],[0.0879,0.6698,0.3928,0.0109],[0.0879,0.6836,0.0265,0.0109]]},"the localization error for lower bound velocity is higher than that of selected velocity due to the consistent inward outward skew":{"p":6,"r":[[0.1497,0.7251,0.3311,0.0109],[0.0879,0.739,0.3926,0.0109],[0.0879,0.7528,0.0306,0.0109]]},"as the interaction area increases the calibrated velocity is no longer well suited due to the heterogeneity of the plywood material":{"p":6,"r":[[0.8422,0.7875,0.0724,0.0109],[0.5195,0.8013,0.3929,0.0109],[0.5195,0.8151,0.3929,0.0109],[0.5195,0.829,0.1518,0.0109]]},"both the damping and the trajectory correction contribute to reducing the length and angle error":{"p":8,"r":[[0.7512,0.7932,0.1609,0.0109],[0.5195,0.807,0.3926,0.0109],[0.5195,0.8209,0.032,0.0109]]},"when the surface size increases the error rate decreases which is caused by the decrease of the reflection detected at the sensors":{"p":9,"r":[[0.3622,0.2843,0.1182,0.0109],[0.0879,0.2981,0.3926,0.0109],[0.0879,0.312,0.3926,0.0109],[0.0879,0.3258,0.3238,0.0109]]},"the further the interaction from the board center the more severe the dispersion effect":{"p":10,"r":[[0.4567,0.292,0.0238,0.0109],[0.0879,0.3059,0.3952,0.0109],[0.0875,0.3197,0.172,0.0109]]},"slip pulses show more concentrated frequency components than impulses":{"p":3,"r":[[0.6092,0.6774,0.3054,0.0109],[0.5195,0.6913,0.1402,0.0109]]},"the dispersion causes high deviation in localization results":{"p":10,"r":[[0.5195,0.4586,0.3705,0.0109]]}}};
 PAPER_PAGES.pages = ["paper/p01.jpg","paper/p02.jpg","paper/p03.jpg","paper/p04.jpg","paper/p05.jpg","paper/p06.jpg","paper/p07.jpg","paper/p08.jpg","paper/p09.jpg","paper/p10.jpg","paper/p11.jpg","paper/p12.jpg"];
 // ================================================================ the windows a model names
 // A page's window (panel[name]) is a function that draws it, or one of the
@@ -13120,7 +13122,56 @@ const PCHIP = { x: 1822, y: 26, w: 60, h: 78 }; // the chip's place on the stage
 const pchip = document.getElementById("pchip"), preader = document.getElementById("preader"), pveil = document.getElementById("pveil");
 const prb = preader.querySelector(".prb"), prz = preader.querySelector(".prz");
 const P_FIT = 880, P_READ = 1560; // a page's width in the reader: the whole page, or wide enough to read a column
-let ptitle = null, pOpen = false, pZoom = false, pDivs = null;
+const pr3 = preader.querySelector(".pr3");
+let ptitle = null, pOpen = false, pZoom = 1, pDivs = null;
+const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+let pDocument;
+const pVisible = new Set(), pRenders = new Map();
+
+function paperDocument() {
+  if (!pDocument) pDocument = import(PDF_JS + "pdf.min.mjs").then(pdfjs => {
+    pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS + "pdf.worker.min.mjs";
+    return pdfjs.getDocument(new URL(PAPER.pdf, document.baseURI).href).promise;
+  });
+  return pDocument;
+}
+
+function paperRelease(d) {
+  pRenders.get(d)?.task?.cancel();
+  pRenders.delete(d);
+  d.querySelector("canvas")?.remove();
+}
+
+// Keep a bitmap only for pages in view. A completed draw replaces the preview
+// (or the previous zoom) only if the reader still wants that page and scale.
+async function paperDraw(d) {
+  if (!pOpen) return;
+  const width = Math.ceil(Math.max(d.clientWidth * pZoom, d.getBoundingClientRect().width) * devicePixelRatio);
+  if (pRenders.get(d)?.width === width) return;
+  pRenders.get(d)?.task?.cancel();
+  const job = { width };
+  pRenders.set(d, job);
+  try {
+    const doc = await paperDocument();
+    if (pRenders.get(d) !== job) return;
+    const page = await doc.getPage(Number(d.dataset.page));
+    if (pRenders.get(d) !== job) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+    job.task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await job.task.promise;
+    if (pRenders.get(d) !== job) return;
+    d.querySelector("canvas")?.remove();
+    d.querySelector("img").after(canvas);
+  } catch (error) {
+    if (pRenders.get(d) !== job) return;
+    paperRelease(d);
+    console.warn("Using the paper preview:", error.message);
+  }
+}
 // a sentence's words as tools/lib/quote.mjs reads them (tools/paper.mjs, keyOf): the key it is found under
 const pKey = (s) => (s.normalize("NFKC").replace(/­/g, "").replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, "").replace(/\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]/g, " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(" ");
 const pMoves = () => !reduce && !(navigator.webdriver && !(window.__sw || {}).fly);
@@ -13128,13 +13179,37 @@ const P_EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 function paperBuild() {
   if (pDivs) return;
+  const observer = PAPER.pdf && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && pOpen) { pVisible.add(target); paperDraw(target); }
+      else { pVisible.delete(target); paperRelease(target); }
+    }
+  }, { root: prb });
   pDivs = PAPER.pages.map((src, i) => {
     const d = document.createElement("div"), im = document.createElement("img"), [w, h] = (PAPER.sizes && PAPER.sizes[i]) || [PAPER.w, PAPER.h];
     d.className = "pp"; d.style.aspectRatio = `${w} / ${h}`; im.alt = `The paper, page ${i + 1}`; im.loading = "lazy"; im.decoding = "async"; im.src = src;
-    d.appendChild(im); prb.appendChild(d); return d;
+    d.dataset.page = i + 1;
+    d.appendChild(im); prb.appendChild(d);
+    if (observer) observer.observe(d);
+    return d;
   });
 }
-function paperZoom(z) { pZoom = z; prb.style.setProperty("--pw", (z ? P_READ : P_FIT) + "px"); prz.textContent = z ? "Whole page" : "Zoom in"; prz.setAttribute("aria-pressed", String(z)); }
+function paperZoom(z) {
+  pZoom = z;
+  prb.style.setProperty("--paper-zoom", z);
+  prz.textContent = z === 1 ? "Zoom in" : "Whole page";
+  prz.setAttribute("aria-pressed", String(z !== 1));
+  pr3.setAttribute("aria-pressed", String(z === 3));
+  for (const d of pVisible) paperDraw(d);
+}
+
+// Page and reader rectangles share the deck transform. Scroll distances are in
+// the reader's own CSS pixels even when the whole stage is scaled to the window.
+function paperAim(d, x, y, anchor = 0.5) {
+  const page = d.getBoundingClientRect(), view = prb.getBoundingClientRect(), scale = view.width / prb.offsetWidth;
+  prb.scrollLeft += (page.left + page.width * x - view.left) / scale - prb.clientWidth / 2;
+  prb.scrollTop += (page.top + page.height * y - view.top) / scale - prb.clientHeight * anchor;
+}
 // the reader's box as it starts from, or ends at, the chip
 const paperFromChip = () => `translate(${PCHIP.x - preader.offsetLeft}px, ${PCHIP.y - preader.offsetTop}px) scale(${PCHIP.w / preader.offsetWidth}, ${PCHIP.h / preader.offsetHeight})`;
 // open the paper: at a sentence's passage (its key, and the source the page gives it), or at its first page
@@ -13143,25 +13218,23 @@ function paperOpen(key, src) {
   paperBuild();
   const at = key ? PAPER.quotes[key] : null;
   for (const x of prb.querySelectorAll(".phl")) x.remove();
-  paperZoom(!!at);
   preader.querySelector(".prs").textContent = at ? `${src ? src + " · " : ""}page ${at.p + 1} of ${PAPER.n}` : `${PAPER.n} pages`;
   const was = pOpen; pOpen = true;
   preader.hidden = false; pveil.hidden = false; pchip.classList.add("gone");
-  let first = null;
+  paperZoom(at ? P_READ / P_FIT : 1);
   if (at) for (const [p, rs] of [[at.p, at.r], ...Object.entries(at.more || {})]) for (const r of rs) {
     const m = document.createElement("i"); m.className = "phl";
     m.style.cssText = `left:${(r[0] * 100).toFixed(2)}%;top:${(r[1] * 100).toFixed(2)}%;width:${(r[2] * 100).toFixed(2)}%;height:${(r[3] * 100).toFixed(2)}%`;
-    pDivs[+p].appendChild(m); if (!first) first = m;
+    pDivs[+p].appendChild(m);
   }
   if (at) {
     // the passage in the reader's middle: its lines on its first page
     const d = pDivs[at.p], x0 = Math.min(...at.r.map((r) => r[0])), x1 = Math.max(...at.r.map((r) => r[0] + r[2])), y0 = Math.min(...at.r.map((r) => r[1])), y1 = Math.max(...at.r.map((r) => r[1] + r[3]));
-    prb.scrollLeft = d.offsetLeft + ((x0 + x1) / 2) * d.offsetWidth - prb.clientWidth / 2;
     // (a figure's caption stands under it, a table's or an algorithm's title over it: the caption low or high in the
     // reader, so that what it names is in view with it; the user, 2026-11-15 20:40Z: a figure's reference opens the
     // paper at the figure, as a sentence's does at the sentence)
     const cap = /^fig/i.test(src || "") ? 0.86 : /^(table|alg)/i.test(src || "") ? 0.14 : 0.5;
-    prb.scrollTop = d.offsetTop + ((y0 + y1) / 2) * d.offsetHeight - prb.clientHeight * cap;
+    paperAim(d, (x0 + x1) / 2, (y0 + y1) / 2, cap);
   } else { prb.scrollLeft = 0; prb.scrollTop = 0; }
   if (!was && pMoves()) {
     preader.animate([{ transform: paperFromChip(), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 480, easing: P_EASE });
@@ -13246,13 +13319,16 @@ if (PAPER) {
   pchip.addEventListener("click", (e) => { e.stopPropagation(); paperOpen(null); });
   pveil.addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
   preader.querySelector(".prx").addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
-  prz.addEventListener("click", (e) => {
-    e.stopPropagation();
-    // the same point of the paper stays in the reader's middle
-    const w0 = pZoom ? P_READ : P_FIT, cx = (prb.scrollLeft + prb.clientWidth / 2) / prb.scrollWidth, cy = (prb.scrollTop + prb.clientHeight / 2) / prb.scrollHeight;
-    paperZoom(!pZoom);
-    if (w0) { prb.scrollLeft = cx * prb.scrollWidth - prb.clientWidth / 2; prb.scrollTop = cy * prb.scrollHeight - prb.clientHeight / 2; }
-  });
+  function zoomAtCenter(z) {
+    const view = prb.getBoundingClientRect(), cx = view.left + view.width / 2, cy = view.top + view.height / 2;
+    const d = pDivs.find(el => el.getBoundingClientRect().bottom >= cy) || pDivs.at(-1);
+    const box = d.getBoundingClientRect(), x = (cx - box.left) / box.width, y = (cy - box.top) / box.height;
+    paperZoom(z);
+    paperAim(d, x, y);
+  }
+  prz.addEventListener("click", () => zoomAtCenter(pZoom === 1 ? P_READ / P_FIT : 1));
+  pr3.addEventListener("click", () => zoomAtCenter(pZoom === 3 ? 1 : 3));
+  addEventListener("resize", () => { for (const d of pVisible) paperDraw(d); });
   // the reader keeps its own pointer, wheel and click: the page under it does not turn, and its scene is not dragged
   for (const el of [preader, pveil, pchip]) for (const t of ["pointerdown", "pointermove", "pointerup", "wheel", "click", "touchstart"]) el.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   // Escape closes it; while it is open the keys are the reader's (they scroll it), not the deck's
@@ -16587,7 +16663,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-SurfaceVibe","kit":"6.0.0-alpha.91","title":"SurfaceVibe: Vibration-Based Tap &amp; Swipe Tracking on Ubiquitous Surfaces","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-SurfaceVibe/","build":"20261201T121353","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-SurfaceVibe","kit":"6.0.0-alpha.93","title":"SurfaceVibe: Vibration-Based Tap &amp; Swipe Tracking on Ubiquitous Surfaces","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-SurfaceVibe/","build":"20261201T215149","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
